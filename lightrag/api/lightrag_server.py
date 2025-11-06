@@ -324,11 +324,11 @@ def create_app(args):
 
         try:
             # Initialize database connections
-            await rag.initialize_storages()
+            # await rag.initialize_storages()
             await initialize_pipeline_status()
 
             # Data migration regardless of storage implementation
-            await rag.check_and_migrate_data()
+            # await rag.check_and_migrate_data()
 
             ASCIIColors.green("\nServer is ready to accept connections! 🚀\n")
 
@@ -336,7 +336,7 @@ def create_app(args):
 
         finally:
             # Clean up database connections
-            await rag.finalize_storages()
+            # await rag.finalize_storages()
 
             if "LIGHTRAG_GUNICORN_MODE" not in os.environ:
                 # Only perform cleanup in Uvicorn single-process mode
@@ -759,19 +759,19 @@ def create_app(args):
         raise
 
     # Add routes
-    app.include_router(
-        create_document_routes(
-            rag,
-            doc_manager,
-            api_key,
-        )
-    )
-    app.include_router(create_query_routes(rag, api_key, args.top_k))
-    app.include_router(create_graph_routes(rag, api_key))
+    # app.include_router(
+    #     create_document_routes(
+    #         rag,
+    #         doc_manager,
+    #         api_key,
+    #     )
+    # )
+    # app.include_router(create_query_routes(rag, api_key, args.top_k))
+    # app.include_router(create_graph_routes(rag, api_key))
 
     # Add Ollama API routes
-    ollama_api = OllamaAPI(rag, top_k=args.top_k, api_key=api_key)
-    app.include_router(ollama_api.router, prefix="/api")
+    # ollama_api = OllamaAPI(rag, top_k=args.top_k, api_key=api_key)
+    # app.include_router(ollama_api.router, prefix="/api")
 
     # Custom Swagger UI endpoint for offline support
     @app.get("/docs", include_in_schema=False)

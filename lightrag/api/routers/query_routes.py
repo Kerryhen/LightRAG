@@ -192,12 +192,12 @@ class StreamChunkResponse(BaseModel):
         default=None, description="Error message if processing fails"
     )
 
-
+from typing import Annotated
 def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
     combined_auth = get_combined_auth_dependency(api_key)
 
     @router.post(
-        "/query",
+        "/query/{workspace_name}",
         response_model=QueryResponse,
         dependencies=[Depends(combined_auth)],
         responses={
@@ -325,7 +325,7 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
             },
         },
     )
-    async def query_text(request: QueryRequest):
+    async def query_text(request: QueryRequest, rag:Annotated[dict,rag]):
         """
         Comprehensive RAG query endpoint with non-streaming response. Parameter "stream" is ignored.
 
